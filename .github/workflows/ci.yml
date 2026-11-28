@@ -29,3 +29,5 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: docker build -t plategate .
+      - name: Check the Wi-Fi pilot HTTPS config
+        run: docker run --rm -e LAN_IP=192.168.1.20 -v "$PWD/deploy/Caddyfile.lan:/etc/caddy/Caddyfile:ro" caddy:2.8.4-alpine caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile

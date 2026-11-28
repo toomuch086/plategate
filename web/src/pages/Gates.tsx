@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import QRCode from 'qrcode';
 import { api, type GateInfo } from '../api';
 import { useLive } from '../hooks';
 import { cameraState, ConfirmButton, CopyText, Dialog } from '../components';
@@ -41,14 +42,7 @@ export function Gates() {
       {data?.length === 0 && <div className="empty">No gates yet.{admin ? ' Add your first gate above.' : ' Ask an admin to add them.'}</div>}
       {data?.map((g) => <GateCard key={g.id} g={g} admin={admin} run={run} onKey={setKey} />)}
 
-      {key && (
-        <Dialog title="Camera key" onClose={() => setKey(null)}>
-          <p>This is the key for <b>{key.camera}</b>. Copy it into the camera or gate controller now. It will not be shown again.</p>
-          <div className="keybox">{key.key}</div>
-          <div className="actions"><CopyText text={key.key} /><button className="primary small" onClick={() => setKey(null)}>I've saved it</button></div>
-          <p className="hint">The camera sends plate reads to <code>POST /api/device/reads</code> with the header <code>Authorization: Bearer &lt;key&gt;</code>.</p>
-        </Dialog>
-      )}
+      {key && <KeyDialog camera={key.camera} cameraKey={key.key} onClose={() => setKey(null)} />}
     </>
   );
 }
@@ -121,5 +115,37 @@ function GateCard({ g, admin, run, onKey }: {
         </form>
       )}
     </section>
+  );
+}
+
+const ORIGIN_STORE = 'plategate.phoneOrigin';
+
+/** Shows a new camera key once, with a QR code that sets up a phone as that camera. */
+function KeyDialog({ camera, cameraKey, onClose }: { camera: string; cameraKey: string; onClose: () => void }) {
+  const [origin, setOrigin] = useState(() => {
+    try { return localStorage.getItem(ORIGIN_STORE) || location.origin; } catch { return location.origin; }
+  });
+  const [qr, setQr] = useState('');
+  const link = `${origin.replace(/\/$/, '')}/gate#key=${cameraKey}`;
+  useEffect(() => {
+    QRCode.toDataURL(link, { margin: 1, width: 260 }).then(setQr, () => setQr(''));
+    try { localStorage.setItem(ORIGIN_STORE, origin); } catch { /* ignore */ }
+  }, [link, origin]);
+  const local = /localhost|127\.0\.0\.1/.test(origin);
+  return (
+    <Dialog title="Camera key" onClose={onClose}>
+      <p>This is the key for <b>{camera}</b>. It will not be shown again.</p>
+      <h3>Use a phone or laptop as this camera</h3>
+      <p className="hint">Scan this with the phone's camera app. It opens the gate camera page already set up.</p>
+      {qr && <img src={qr} alt="QR code that opens the gate camera page" width={260} height={260} style={{ alignSelf: 'center', background: '#fff', padding: 6, borderRadius: 8 }} />}
+      <label className="f">Address phones use to reach this server
+        <input id="phone-origin" value={origin} onChange={(e) => setOrigin(e.target.value)} placeholder="https://192.168.1.20:8443" />
+      </label>
+      {local && <p className="msg bad">Phones can't reach "localhost". Enter this computer's Wi-Fi address, for example https://192.168.1.20:8443.</p>}
+      <h3>Or use a real ANPR camera</h3>
+      <div className="keybox">{cameraKey}</div>
+      <div className="actions"><CopyText text={cameraKey} /><button className="primary small" onClick={onClose}>Done</button></div>
+      <p className="hint">The camera sends plate reads to <code>POST /api/device/reads</code> with the header <code>Authorization: Bearer &lt;key&gt;</code>.</p>
+    </Dialog>
   );
 }

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlateGate test plates</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; background: #eef1f4; color: #18202a; }
+  main { max-width: 900px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 18px; }
+  h1 { margin: 0; font-size: 22px; }
+  p { margin: 0; color: #5b6673; }
+  .p { display: flex; flex-direction: column; gap: 6px; align-items: center; break-inside: avoid; }
+  .plate { background: #f7c600; border: 6px solid #111; border-radius: 12px; font: 700 clamp(48px, 13vw, 120px)/1 "DejaVu Sans", Arial, sans-serif; letter-spacing: .04em; padding: 18px 28px; color: #111; white-space: nowrap; }
+  .plate.white { background: #fff; }
+  small { color: #5b6673; }
+  @media print { body { background: #fff; } p.hint { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Test plates</h1>
+  <p class="hint">Show these to a phone gate camera on another screen, or print them. Hold the phone 30 to 60 cm away so the plate fills the yellow box.</p>
+  <div class="p"><div class="plate">KX70 RTA</div><small>Staff (add to Staff plates first)</small></div>
+  <div class="p"><div class="plate">LB19 MWD</div><small>Staff (add to Staff plates first)</small></div>
+  <div class="p"><div class="plate">AB12 CDE</div><small>Guest</small></div>
+  <div class="p"><div class="plate white">YH21 BZU</div><small>Guest, white front plate</small></div>
+  <div class="p"><div class="plate">MA16 TGF</div><small>Guest</small></div>
+</main>
+</body>
+</html>
