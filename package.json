@@ -1,0 +1,16 @@
+{
+  "name": "plategate",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Car park plate recognition, staff whitelist and guest billing system",
+  "workspaces": ["packages/core", "server", "web"],
+  "scripts": {
+    "build": "npm run build -w packages/core && npm run build -w server && npm run build -w web",
+    "dev:server": "npm run dev -w server",
+    "dev:web": "npm run dev -w web",
+    "test": "npm run build -w packages/core && npm test -w packages/core && npm test -w server",
+    "typecheck": "npm run build -w packages/core && npm run typecheck -w server && npm run typecheck -w web",
+    "simulate": "node simulator/simulate.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
