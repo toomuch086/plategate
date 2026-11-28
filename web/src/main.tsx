@@ -12,6 +12,7 @@ import { SettingsPage } from './pages/Settings';
 import { Users } from './pages/Users';
 import { Audit } from './pages/Audit';
 import { Account } from './pages/Account';
+import { GatePage } from './gate/GatePage';
 import { MeContext } from './me';
 import './styles.css';
 
@@ -57,6 +58,12 @@ function Shell({ me, onSignOut }: { me: Me; onSignOut: () => void }) {
   );
 }
 
+function Root() {
+  // The gate camera page signs in with a camera key, not a user login.
+  if (location.pathname === '/gate') return <GatePage />;
+  return <App />;
+}
+
 function App() {
   const [me, setMe] = useState<Me | null | undefined>(undefined);
   useEffect(() => {
@@ -74,6 +81,6 @@ function App() {
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter><App /></BrowserRouter>
+    <BrowserRouter><Root /></BrowserRouter>
   </StrictMode>,
 );

@@ -59,6 +59,11 @@ Open http://localhost:8080 and sign in with `ADMIN_USERNAME` / `ADMIN_PASSWORD`.
 
 Deployment options are in [docs/DEPLOY.md](docs/DEPLOY.md).
 
+## Pilot with phones as cameras
+
+Any phone, tablet or laptop with a browser can act as a gate camera: it reads plates with its camera,
+or you type them. See [docs/PILOT.md](docs/PILOT.md) for a Wi-Fi test with two laptops, a tablet and two phones.
+
 ## Try it without cameras
 
 ```bash
@@ -92,4 +97,6 @@ TEST_DATABASE_URL=postgres://localhost/plategate_test npm test
 | `server` | Fastify API, PostgreSQL migrations, car park rules (`src/services.ts`) |
 | `web` | React dashboard |
 | `simulator` | Fake cameras for testing |
-| `docs` | Camera, deployment and simulator guides |
+| `web/src/gate` | Phone gate camera page (`/gate`) with in-browser plate reading |
+| `deploy` | HTTPS setup for the Wi-Fi pilot |
+| `docs` | Pilot, camera, deployment and simulator guides |

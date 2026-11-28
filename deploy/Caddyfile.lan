@@ -1,0 +1,25 @@
+# HTTPS for testing on a local Wi-Fi network. Phones only allow camera access
+# on https:// pages, so Caddy makes its own certificate for this computer's IP.
+{
+	local_certs
+	skip_install_trust
+}
+
+https://{$LAN_IP}:8443, https://localhost:8443 {
+	tls internal
+	reverse_proxy app:8080
+}
+
+# Plain-HTTP helper page that hands out Caddy's root certificate (public part
+# only), so phones can trust the site and stop showing warnings.
+http://{$LAN_IP}:8081, http://localhost:8081 {
+	handle /plategate-ca.crt {
+		root * /data/caddy/pki/authorities/local
+		rewrite * /root.crt
+		header Content-Type application/x-x509-ca-cert
+		file_server
+	}
+	handle {
+		redir https://{$LAN_IP}:8443{uri}
+	}
+}
